@@ -24,6 +24,30 @@
           "value": "统一的有限递推给出奇数与偶数维数参数下所有非负整数倍伸缩的精确格点数。余数条件保留随伸缩倍数变化的原坐标仿射格。"
         }
       },
+      "review": {
+        "boundary_cases": "The first polygon case has three coordinates. Zero dilation gives the singleton origin and unit dilation gives the original hull. Both parities of coordinate count are covered.",
+        "correspondence": {
+          "conclusion": "The original integer lattice has finitely many points in every allowed dilation and their cardinality equals the terminal sum.",
+          "correspondence": "The matrix action agrees with the two residue reflections. The lattice subtype and recurrence preserve the original integer coordinates, terminal bounds, multiplicities and weighted residue.",
+          "definitions": "The source labels, permutation matrices, orbit and real convex hull agree. The finite recurrence tracks four prefix statistics and uses a bounded terminal sum.",
+          "hypotheses": "The regular polygon has at least three labels and can have either parity. Each nonnegative integer dilation is allowed.",
+          "reviewer": "site-review-uGqmSugK4pxBtwcAaaZNrZKY5YBxcKec14s2OIhsJd4",
+          "scope": "The target answers the lattice-point alternative in Question 6.1. Questions 6.2 through 6.4 ask about affine symmetries, other basepoints and normalized volumes of other polytopes.",
+          "source_statement": "Question 6.1 in Section 6 on page 21 asks for the lattice-point count or Ehrhart polynomial of the source dihedral permutohedron."
+        },
+        "dependencies": "The target defines its hull and recurrence in Mathlib. The proof candidate cites the fixed Trureturing theorem and translates its prefix state representation.",
+        "domains": "The coordinate count and dilation are natural numbers. Hulls lie in a real vector space, lattice points have integer coordinates, and weighted residues lie in the coordinate-count residue ring.",
+        "evidence": {
+          "audit_sha256": "c32ac54cf41071f690f463ab106a82a1269b5f782764c6639ba8c19850daea01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e402592929ac75000854d2cb035718c5b1b343d304a92978d23e5515dcd0d4b"
+        },
+        "nonvacuity": "The identity orbit point is the integral basepoint. Its natural scalar multiple gives a lattice point in every allowed dilation.",
+        "preparer": "site-publication-4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
+        "reviewer": "site-review-uGqmSugK4pxBtwcAaaZNrZKY5YBxcKec14s2OIhsJd4",
+        "source_sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055",
+        "target_digest": "a558da8b7805918718b3f2074661d7e9c36afbdef9e47949ecc9a36e779d01cf"
+      },
       "source": {
         "authors": [
           "Colin Olairez"
@@ -34,7 +58,7 @@
         "revision": "4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
         "sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a558da8b7805918718b3f2074661d7e9c36afbdef9e47949ecc9a36e779d01cf"
     }
   }
