@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232406-8FE1-OlairezDihedralPermutohedronLatticePointCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Olairez asks, “Can we describe the number of lattice points or the Ehrhart polynomial of the dihedral permutohedron?” Give the lattice-point count uniformly for the source hull in every nonnegative integral dilation.\n\nSet $B=nk$, $S=n(n+1)/2$ and $T=n(n-1)/2$. At prefix length $i$, let $D_i(s,r,a,p)$ count prefixes with coordinate sum $s$, weighted residue $r$ modulo $n$, absolute sum $a$, and $p$ positive coordinates. Initialize $D_0(0,0,0,0)=1$ and all other initial entries to zero. For each $0\\le i<n$, start the next row at zero. For each nonzero entry and each integer $v$ with $|v|\\le B-a$, add the old entry to the new state\n$$\n(s,r,a,p)\\longmapsto\n(s+v,\\ r+iv\\bmod n,\\ a+|v|,\\ p+\\mathbf 1_{v>0}).\n$$\nUse residues $0,\\ldots,n-1$ for the weights $i$. Define the terminal sum by\n$$\nE(n,k)=\n\\sum_{\\substack{t\\in\\mathbb Z,\\ |t|\\le k\\\\\na,p\\in\\mathbb Z_{\\ge 0},\\ a\\le B,\\ p\\le n\\\\ B+2p<a+n}}\nD_n\\bigl(nt,\\ Tt-kS\\bmod n,\\ a,\\ p\\bigr).\n$$\nProve that $(kQ_n)\\cap\\mathbb Z^n$ is finite and that its cardinality equals $E(n,k)$ for every $n\\ge 3$ and $k\\ge 0$. Taking $k=1$ gives the count in $Q_n$ itself.",
+          "title": "Olairez Question 6.1 on counting lattice points in the dihedral permutohedron",
+          "value": "A uniform finite recurrence determines the exact count in the original integer lattice for both parities of the dimension parameter and all nonnegative integral dilations. The residue condition retains the dilation-dependent affine lattice."
+        },
+        "zh": {
+          "statement": "Olairez 问：“能否描述二面体置换多面体的格点数或 Ehrhart 多项式？”这里求原多面体在每个非负整数倍伸缩下的格点数。\n\n令 $B=nk$、$S=n(n+1)/2$、$T=n(n-1)/2$。在前缀长度 $i$ 处，令 $D_i(s,r,a,p)$ 记录具有给定坐标和 $s$、模 $n$ 的加权余数 $r$、绝对值之和 $a$ 和正坐标数 $p$ 的前缀数量。初始时 $D_0(0,0,0,0)=1$，其余状态计数均为零。对每个 $0\\le i<n$，先把下一行清零，再对每个非零条目及每个满足 $|v|\\le B-a$ 的整数 $v$，将原计数加到新状态\n$$\n(s,r,a,p)\\longmapsto\n(s+v,\\ r+iv\\bmod n,\\ a+|v|,\\ p+\\mathbf 1_{v>0}).\n$$\n权重 $i$ 依次取 $0,\\ldots,n-1$。定义终端和\n$$\nE(n,k)=\n\\sum_{\\substack{t\\in\\mathbb Z,\\ |t|\\le k\\\\\na,p\\in\\mathbb Z_{\\ge 0},\\ a\\le B,\\ p\\le n\\\\ B+2p<a+n}}\nD_n\\bigl(nt,\\ Tt-kS\\bmod n,\\ a,\\ p\\bigr).\n$$\n证明对所有 $n\\ge 3$ 与 $k\\ge 0$，集合 $(kQ_n)\\cap\\mathbb Z^n$ 有限，且其基数等于 $E(n,k)$。取 $k=1$ 就得到 $Q_n$ 本身的格点数。",
+          "title": "Olairez 问题 6.1：二面体置换多面体的格点计数",
+          "value": "统一的有限递推给出奇数与偶数维数参数下所有非负整数倍伸缩的精确格点数。余数条件保留随伸缩倍数变化的原坐标仿射格。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Olairez"
+        ],
+        "locator": "arXiv:2610.28672v2, Section 6, Question 6.1, printed p. 21. The polytope is defined in Definition 3.1 using the action in Equation (2). 第 6 节问题 6.1，印刷页 21。",
+        "path": "README.md",
+        "prior_credit": "Colin Olairez posed Question 6.1. The fixed TrureTuring proof gives the uniform recurrence for the lattice-point branch. Colin Olairez 提出问题 6.1。固定版本的 TrureTuring 证明给出了格点计数分支的统一递推。",
+        "revision": "4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
+        "sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055"
+      },
+      "state": "preparing",
+      "target_digest": "a558da8b7805918718b3f2074661d7e9c36afbdef9e47949ecc9a36e779d01cf"
+    }
+  }
 }
