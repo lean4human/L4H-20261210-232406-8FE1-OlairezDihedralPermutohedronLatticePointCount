@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Olairez asks, “Can we describe the number of lattice points or the Ehrhart polynomial of the dihedral permutohedron?” Give the lattice-point count uniformly for the source hull in every nonnegative integral dilation.\n\nSet $B=nk$, $S=n(n+1)/2$ and $T=n(n-1)/2$. At prefix length $i$, let $D_i(s,r,a,p)$ count prefixes with coordinate sum $s$, weighted residue $r$ modulo $n$, absolute sum $a$, and $p$ positive coordinates. Initialize $D_0(0,0,0,0)=1$ and all other initial entries to zero.",
+      "id": "question_and_domain",
+      "lean_fragment": "/-- The uniform lattice-point count in Question 6.1, with the source integer coordinates. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 3 ≤ n →\n    let reflect (a : ZMod n) : Equiv.Perm (ZMod n) :=\n      { toFun := fun i => a - i\n        invFun := fun i => a - i\n        left_inv := fun i => sub_sub_cancel a i\n        right_inv := fun i => sub_sub_cancel a i }\n    let group : Subgroup (Equiv.Perm (ZMod n)) :=\n      Subgroup.closure {reflect 3, reflect 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\rho=(1,2,\\ldots,n)$ and let $D_{2n}$ act by the permutation matrices of Equation (2). Equivalently, index the coordinates by $\\mathbb{Z}/n\\mathbb{Z}$, with residue zero denoting paper label $n$. The two generators on these indices are $i\\mapsto 3-i$ and $i\\mapsto 2-i$. For a permutation $g$, the column-vector action is $(gx)_i=x_{g^{-1}(i)}$.",
+      "id": "group_action",
+      "lean_fragment": "    let reflect (a : ZMod n) : Equiv.Perm (ZMod n) :=\n      { toFun := fun i => a - i\n        invFun := fun i => a - i\n        left_inv := fun i => sub_sub_cancel a i\n        right_inv := fun i => sub_sub_cancel a i }\n    let group : Subgroup (Equiv.Perm (ZMod n)) :=\n      Subgroup.closure {reflect 3, reflect 2}\n    let rho : ZMod n → ℝ := fun i => (((i - 1).val + 1 : ℕ) : ℝ)\n    let orbit : Set (ZMod n → ℝ) :=\n      {x | ∃ g ∈ group, (fun i => rho (g.symm i)) = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nQ_n=\\operatorname{conv}_{\\mathbb R}(D_{2n}\\rho).\n$$\nUse the integer-coordinate lattice $\\mathbb Z^n$ in the original coordinates and dilate about the origin. The case $k=0$ is included.",
+      "id": "source_hull_and_lattice",
+      "lean_fragment": "      {x | ∃ g ∈ group, (fun i => rho (g.symm i)) = x}\n    let hull := convexHull ℝ orbit\n    let points := {x : ZMod n → ℤ // (fun i => (x i : ℝ)) ∈ (k : ℝ) • hull}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $B=nk$, $S=n(n+1)/2$ and $T=n(n-1)/2$. At prefix length $i$, let $D_i(s,r,a,p)$ count prefixes with coordinate sum $s$, weighted residue $r$ modulo $n$, absolute sum $a$, and $p$ positive coordinates. Initialize $D_0(0,0,0,0)=1$ and all other initial entries to zero.",
+      "id": "prefix_statistics_and_initial_count",
+      "lean_fragment": "    let B := n * k\n    let S : ℤ := ((n * (n + 1) / 2 : ℕ) : ℤ)\n    let T : ℤ := ((n * (n - 1) / 2 : ℕ) : ℤ)\n    let State := ℤ × ZMod n × ℕ × ℕ\n    let values (m : ℕ) : List ℤ :=\n      (List.range (2 * m + 1)).map fun (j : ℕ) => (j : ℤ) - m\n    let advance (i : ℕ) (q : State) (v : ℤ) : State :=\n      (q.1 + v, q.2.1 + (i : ZMod n) * (v : ZMod n),\n        q.2.2.1 + v.natAbs, q.2.2.2 + (if 0 < v then 1 else 0))\n    let nextRow (i : ℕ) (l : List State) : List State :=\n      l.flatMap fun q => (values (B - q.2.2.1)).map (advance i q)\n    let rows : ℕ → List State :=\n      fun i => Nat.rec [(0, 0, 0, 0)] nextRow i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0\\le i<n$, start the next row at zero. For each nonzero entry and each integer $v$ with $|v|\\le B-a$, add the old entry to the new state\n$$\n(s,r,a,p)\\longmapsto\n(s+v,\\ r+iv\\bmod n,\\ a+|v|,\\ p+\\mathbf 1_{v>0}).\n$$\nUse residues $0,\\ldots,n-1$ for the weights $i$.",
+      "id": "prefix_transition",
+      "lean_fragment": "    let State := ℤ × ZMod n × ℕ × ℕ\n    let values (m : ℕ) : List ℤ :=\n      (List.range (2 * m + 1)).map fun (j : ℕ) => (j : ℤ) - m\n    let advance (i : ℕ) (q : State) (v : ℤ) : State :=\n      (q.1 + v, q.2.1 + (i : ZMod n) * (v : ZMod n),\n        q.2.2.1 + v.natAbs, q.2.2.2 + (if 0 < v then 1 else 0))\n    let nextRow (i : ℕ) (l : List State) : List State :=\n      l.flatMap fun q => (values (B - q.2.2.1)).map (advance i q)\n    let rows : ℕ → List State :=\n      fun i => Nat.rec [(0, 0, 0, 0)] nextRow i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the terminal sum by\n$$\nE(n,k)=\n\\sum_{\\substack{t\\in\\mathbb Z,\\ |t|\\le k\\\\\na,p\\in\\mathbb Z_{\\ge 0},\\ a\\le B,\\ p\\le n\\\\ B+2p<a+n}}\nD_n\\bigl(nt,\\ Tt-kS\\bmod n,\\ a,\\ p\\bigr).\n$$",
+      "id": "terminal_indices_and_sum",
+      "lean_fragment": "    let indices : Finset (ℤ × ℕ × ℕ) :=\n      ((Finset.Icc (-(k : ℤ)) (k : ℤ)) ×ˢ (Finset.range (B + 1) ×ˢ\n        Finset.range (n + 1))).filter fun q => B + 2 * q.2.2 < q.2.1 + n\n    let terminalState (q : ℤ × ℕ × ℕ) : State :=\n      ((n : ℤ) * q.1, ((T * q.1 - (k : ℤ) * S : ℤ) : ZMod n), q.2.1, q.2.2)\n    let count := ∑ q ∈ indices, (rows n).countP (fun r => decide (r = terminalState q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $(kQ_n)\\cap\\mathbb Z^n$ is finite and that its cardinality equals $E(n,k)$ for every $n\\ge 3$ and $k\\ge 0$. Taking $k=1$ gives the count in $Q_n$ itself.",
+      "id": "finite_cardinality",
+      "lean_fragment": "    let count := ∑ q ∈ indices, (rows n).countP (fun r => decide (r = terminalState q))\n    Finite points ∧ Nat.card points = count",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
+  "reading": {
+    "en": {
+      "contribution": "The statement gives a finite recurrence for the exact count. It retains the weighted residue in the original lattice and covers even and odd numbers of coordinates, including the zero and unit dilations.",
+      "credit": "Colin Olairez posed Question 6.1 in the second arXiv version of his paper. The fixed Trureturing theorem and Blueprint supply the uniform recurrence and proof for the lattice-point counting alternative.",
+      "motivation": "Colin Olairez asked for the number of lattice points or the Ehrhart polynomial of the dihedral permutohedron. Counting every nonnegative integral dilation specifies the lattice-point counting function in the original coordinates.",
+      "statement": "Olairez asks, “Can we describe the number of lattice points or the Ehrhart polynomial of the dihedral permutohedron?” Give the lattice-point count uniformly for the source hull in every nonnegative integral dilation.\n\nSet $B=nk$, $S=n(n+1)/2$ and $T=n(n-1)/2$. At prefix length $i$, let $D_i(s,r,a,p)$ count prefixes with coordinate sum $s$, weighted residue $r$ modulo $n$, absolute sum $a$, and $p$ positive coordinates. Initialize $D_0(0,0,0,0)=1$ and all other initial entries to zero. For each $0\\le i<n$, start the next row at zero. For each nonzero entry and each integer $v$ with $|v|\\le B-a$, add the old entry to the new state\n$$\n(s,r,a,p)\\longmapsto\n(s+v,\\ r+iv\\bmod n,\\ a+|v|,\\ p+\\mathbf 1_{v>0}).\n$$\nUse residues $0,\\ldots,n-1$ for the weights $i$. Define the terminal sum by\n$$\nE(n,k)=\n\\sum_{\\substack{t\\in\\mathbb Z,\\ |t|\\le k\\\\\na,p\\in\\mathbb Z_{\\ge 0},\\ a\\le B,\\ p\\le n\\\\ B+2p<a+n}}\nD_n\\bigl(nt,\\ Tt-kS\\bmod n,\\ a,\\ p\\bigr).\n$$\nProve that $(kQ_n)\\cap\\mathbb Z^n$ is finite and that its cardinality equals $E(n,k)$ for every $n\\ge 3$ and $k\\ge 0$. Taking $k=1$ gives the count in $Q_n$ itself.",
+      "title": "Olairez Question 6.1 on counting lattice points in the dihedral permutohedron"
+    },
+    "zh": {
+      "contribution": "题面以有限递推给出精确计数，保留原坐标格中的加权余数，覆盖奇数和偶数个坐标，以及零倍和一倍伸缩。",
+      "credit": "科林·奥莱雷斯在论文第二个 arXiv 版本中提出第六节第一问。固定版本的 Trureturing 定理和配套 Blueprint 给出统一递推，并证明其中的格点计数选项。",
+      "motivation": "科林·奥莱雷斯提出如何描述二面体置换多面体的格点数或 Ehrhart 多项式。每个非负整数倍伸缩的计数确定原坐标格中的格点计数函数。",
+      "statement": "Olairez 问：“能否描述二面体置换多面体的格点数或 Ehrhart 多项式？”这里求原多面体在每个非负整数倍伸缩下的格点数。\n\n令 $B=nk$、$S=n(n+1)/2$、$T=n(n-1)/2$。在前缀长度 $i$ 处，令 $D_i(s,r,a,p)$ 记录具有给定坐标和 $s$、模 $n$ 的加权余数 $r$、绝对值之和 $a$ 和正坐标数 $p$ 的前缀数量。初始时 $D_0(0,0,0,0)=1$，其余状态计数均为零。对每个 $0\\le i<n$，先把下一行清零，再对每个非零条目及每个满足 $|v|\\le B-a$ 的整数 $v$，将原计数加到新状态\n$$\n(s,r,a,p)\\longmapsto\n(s+v,\\ r+iv\\bmod n,\\ a+|v|,\\ p+\\mathbf 1_{v>0}).\n$$\n权重 $i$ 依次取 $0,\\ldots,n-1$。定义终端和\n$$\nE(n,k)=\n\\sum_{\\substack{t\\in\\mathbb Z,\\ |t|\\le k\\\\\na,p\\in\\mathbb Z_{\\ge 0},\\ a\\le B,\\ p\\le n\\\\ B+2p<a+n}}\nD_n\\bigl(nt,\\ Tt-kS\\bmod n,\\ a,\\ p\\bigr).\n$$\n证明对所有 $n\\ge 3$ 与 $k\\ge 0$，集合 $(kQ_n)\\cap\\mathbb Z^n$ 有限，且其基数等于 $E(n,k)$。取 $k=1$ 就得到 $Q_n$ 本身的格点数。",
+      "title": "Olairez 问题 6.1：二面体置换多面体的格点计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232406-8FE1-OlairezDihedralPermutohedronLatticePointCount",
+  "review_scope": {
+    "boundary_cases": "The first polygon case has three coordinates. Zero dilation gives the singleton origin and unit dilation gives the original hull. Both parities of coordinate count are covered.",
+    "correspondence": {
+      "conclusion": "The original integer lattice has finitely many points in every allowed dilation and their cardinality equals the terminal sum.",
+      "correspondence": "The matrix action agrees with the two residue reflections. The lattice subtype and recurrence preserve the original integer coordinates, terminal bounds, multiplicities and weighted residue.",
+      "definitions": "The source labels, permutation matrices, orbit and real convex hull agree. The finite recurrence tracks four prefix statistics and uses a bounded terminal sum.",
+      "hypotheses": "The regular polygon has at least three labels and can have either parity. Each nonnegative integer dilation is allowed.",
+      "reviewer": "site-review-uGqmSugK4pxBtwcAaaZNrZKY5YBxcKec14s2OIhsJd4",
+      "scope": "The target answers the lattice-point alternative in Question 6.1. Questions 6.2 through 6.4 ask about affine symmetries, other basepoints and normalized volumes of other polytopes.",
+      "source_statement": "Question 6.1 in Section 6 on page 21 asks for the lattice-point count or Ehrhart polynomial of the source dihedral permutohedron."
+    },
+    "dependencies": "The target defines its hull and recurrence in Mathlib. The proof candidate cites the fixed Trureturing theorem and translates its prefix state representation.",
+    "domains": "The coordinate count and dilation are natural numbers. Hulls lie in a real vector space, lattice points have integer coordinates, and weighted residues lie in the coordinate-count residue ring.",
+    "nonvacuity": "The identity orbit point is the integral basepoint. Its natural scalar multiple gives a lattice point in every allowed dilation.",
+    "preparer": "site-publication-4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
+    "reviewer": "site-review-uGqmSugK4pxBtwcAaaZNrZKY5YBxcKec14s2OIhsJd4",
+    "source_sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055",
+    "target_digest": "a558da8b7805918718b3f2074661d7e9c36afbdef9e47949ecc9a36e779d01cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Olairez"
+    ],
+    "locator": "arXiv:2610.28672v2, Section 6, Question 6.1, printed p. 21. The polytope is defined in Definition 3.1 using the action in Equation (2). 第 6 节问题 6.1，印刷页 21。",
+    "path": "README.md",
+    "prior_credit": "Colin Olairez posed Question 6.1. The fixed TrureTuring proof gives the uniform recurrence for the lattice-point branch. Colin Olairez 提出问题 6.1。固定版本的 TrureTuring 证明给出了格点计数分支的统一递推。",
+    "revision": "4becfddc8ba4d2cd1beeb804ec79a2cf29cc2e55",
+    "sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055"
+  },
+  "source_digest": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055",
+  "sources": {
+    "README.md": {
+      "sha256": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Pointwise\n\n/-- The uniform lattice-point count in Question 6.1, with the source integer coordinates. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 3 ≤ n →\n    let reflect (a : ZMod n) : Equiv.Perm (ZMod n) :=\n      { toFun := fun i => a - i\n        invFun := fun i => a - i\n        left_inv := fun i => sub_sub_cancel a i\n        right_inv := fun i => sub_sub_cancel a i }\n    let group : Subgroup (Equiv.Perm (ZMod n)) :=\n      Subgroup.closure {reflect 3, reflect 2}\n    let rho : ZMod n → ℝ := fun i => (((i - 1).val + 1 : ℕ) : ℝ)\n    let orbit : Set (ZMod n → ℝ) :=\n      {x | ∃ g ∈ group, (fun i => rho (g.symm i)) = x}\n    let hull := convexHull ℝ orbit\n    let points := {x : ZMod n → ℤ // (fun i => (x i : ℝ)) ∈ (k : ℝ) • hull}\n    let B := n * k\n    let S : ℤ := ((n * (n + 1) / 2 : ℕ) : ℤ)\n    let T : ℤ := ((n * (n - 1) / 2 : ℕ) : ℤ)\n    let State := ℤ × ZMod n × ℕ × ℕ\n    let values (m : ℕ) : List ℤ :=\n      (List.range (2 * m + 1)).map fun (j : ℕ) => (j : ℤ) - m\n    let advance (i : ℕ) (q : State) (v : ℤ) : State :=\n      (q.1 + v, q.2.1 + (i : ZMod n) * (v : ZMod n),\n        q.2.2.1 + v.natAbs, q.2.2.2 + (if 0 < v then 1 else 0))\n    let nextRow (i : ℕ) (l : List State) : List State :=\n      l.flatMap fun q => (values (B - q.2.2.1)).map (advance i q)\n    let rows : ℕ → List State :=\n      fun i => Nat.rec [(0, 0, 0, 0)] nextRow i\n    let indices : Finset (ℤ × ℕ × ℕ) :=\n      ((Finset.Icc (-(k : ℤ)) (k : ℤ)) ×ˢ (Finset.range (B + 1) ×ˢ\n        Finset.range (n + 1))).filter fun q => B + 2 * q.2.2 < q.2.1 + n\n    let terminalState (q : ℤ × ℕ × ℕ) : State :=\n      ((n : ℤ) * q.1, ((T * q.1 - (k : ℤ) * S : ℤ) : ZMod n), q.2.1, q.2.2)\n    let count := ∑ q ∈ indices, (rows n).countP (fun r => decide (r = terminalState q))\n    Finite points ∧ Nat.card points = count\n",
+    "state": "preparing",
+    "target_digest": "a558da8b7805918718b3f2074661d7e9c36afbdef9e47949ecc9a36e779d01cf"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three labels give the first polygon case. The natural dilation parameter independently includes zero and one.",
+      "clause": "question_and_domain",
+      "conclusion": "The target answers the lattice-point count alternative expressly offered in Question 6.1 for every allowed dilation.",
+      "definitions": "The source hull is the orbit polytope of the regular polygon action, and dilation scales it about the origin.",
+      "dependencies": "The paper fixes the polygon domain. The fixed formalization provides the count description for that domain.",
+      "hypotheses": "Sections 2 and 3 set the regular polygon range at three labels and treat both parities. The dilation may be any natural number.",
+      "nonvacuity": "The pair with three labels and unit dilation satisfies the hypothesis. Larger natural coordinate counts also qualify.",
+      "quantifiers": "The universal natural parameters are the coordinate count and the dilation factor. The lower bound of three applies to the coordinate count.",
+      "scope_and_credit": "Colin Olairez asks Question 6.1 in the second arXiv version. Trureturing supplies the later recurrence and proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For three labels the first matrix exchanges the first two labels, and the second exchanges the last two.",
+      "clause": "group_action",
+      "conclusion": "Closure of the two involutive permutations is the matrix-generated group. Inverse indexing gives the corresponding action on a column vector.",
+      "definitions": "The first matrix in Equation (2) swaps labels one and two and reverses the remaining labels. The second fixes label one and reverses the remaining labels.",
+      "dependencies": "Equations (2), (3) and (4) give the matrices and permutations, and Section 3 chooses the ordered basepoint.",
+      "hypotheses": "Residue zero denotes paper label n. Taking the representative of the prior residue and adding one recovers the original labels.",
+      "nonvacuity": "The generated subgroup contains the identity. The original ordered basepoint therefore lies in the orbit.",
+      "quantifiers": "For each allowed coordinate count the source reflections are defined on every residue, and the orbit ranges over the whole generated subgroup.",
+      "scope_and_credit": "Olairez gives the generators and source basepoint. Residue indices implement those labels in the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero dilation gives the singleton origin from the nonempty hull. Unit dilation gives the original hull.",
+      "clause": "source_hull_and_lattice",
+      "conclusion": "The subtype is precisely the integer-coordinate points of the origin dilation of the source orbit hull.",
+      "definitions": "The hull is the real convex hull of the entire orbit. Each coordinate of an integer vector is coerced into the corresponding real coordinate.",
+      "dependencies": "The hull uses Equation (2) and Definition 3.1. Page 6 describes the integer lattice induced in the affine span.",
+      "hypotheses": "The dilation acts by the natural scalar cast to the reals, in the same original coordinates as the integer lattice.",
+      "nonvacuity": "The basepoint is integral and lies in the hull. Its natural scalar multiple supplies a lattice point in every dilation.",
+      "quantifiers": "For each permitted parameter pair the subtype tests membership for every original integer-coordinate vector.",
+      "scope_and_credit": "The coordinate lattice follows the original orbit-polytope setting. Its arithmetic is retained in the later recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty prefix even at zero budget. Each triangular product divides exactly by two because it multiplies consecutive integers.",
+      "clause": "prefix_statistics_and_initial_count",
+      "conclusion": "One occurrence of the zero tuple records the empty prefix. Lists retain multiple occurrences when distinct prefixes have the same statistics.",
+      "definitions": "The absolute budget is the product of the parameters. The triangular constants sum the original labels and the zero-based weights respectively.",
+      "dependencies": "The four statistics and the initial row agree with the fixed Blueprint, Definitions 1.2 and 1.4.",
+      "hypotheses": "The signed sum is an integer, the weighted sum is taken in the residue ring, and the last two components are natural numbers.",
+      "nonvacuity": "The empty prefix starts a row at every allowed dilation. The zero entry can be appended at every row within the budget.",
+      "quantifiers": "The three constants are set for each parameter pair. Each prefix length has a multiplicity for each combination of four statistics.",
+      "scope_and_credit": "The later Trureturing formalization supplies the constants and recurrence to answer Olairez’s lattice-point question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the sole permitted extension at an exhausted budget. A zero coordinate contributes nothing to the strictly positive count.",
+      "clause": "prefix_transition",
+      "conclusion": "Flattening the extension lists preserves one occurrence for each admissible extension, and all four statistics are updated in their stated order.",
+      "definitions": "The values list enumerates the closed signed interval. The updates add the coordinate, its weighted residue, its absolute value and the strict positivity indicator.",
+      "dependencies": "Definition 1.4 of the fixed Blueprint gives the same transition rules and explicitly retains equal-state multiplicities.",
+      "hypotheses": "The absolute sum of each reachable prefix stays within the budget. Therefore the natural subtraction gives the stated remaining budget.",
+      "nonvacuity": "The initial state has absolute sum zero, which is within the natural budget. Appending zeros maintains that bound.",
+      "quantifiers": "There is one transition at each index from zero through one less than the coordinate count, for each occurrence and each allowed integer.",
+      "scope_and_credit": "The transition belongs to Trureturing’s later counting method for the hull and lattice identified by Olairez’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dilation, the zero tuple passes the strict filter because the coordinate count is positive. There is one all-zero prefix.",
+      "clause": "terminal_indices_and_sum",
+      "conclusion": "Each summand counts full-length occurrences with the stated terminal statistics. The weighted residue is the weight sum times the translation minus the dilation times the label sum.",
+      "definitions": "The integer interval and both finite ranges include their endpoints. The terminal signed sum is the translation times the coordinate count.",
+      "dependencies": "Definitions 1.2, 1.3 and 1.5 of the fixed Blueprint specify the source residue, the least feasible translate and its terminal sum.",
+      "hypotheses": "The strict filter compares the budget plus twice the positive count with the absolute sum plus the number of coordinates.",
+      "nonvacuity": "All three index ranges are finite. The zero dilation admits a summand reached by the all-zero prefix.",
+      "quantifiers": "The terminal sum ranges over each integer translation and each pair of natural statistics in the bounded intervals.",
+      "scope_and_credit": "The terminal sum is Trureturing’s later count description for the lattice-point alternative asked by Olairez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero dilation has one lattice point. Unit dilation recovers the lattice points of the undilated source hull.",
+      "clause": "finite_cardinality",
+      "conclusion": "The target simultaneously asserts finiteness and equality to the specified count. The fixed theorem proves that affirmative direction.",
+      "definitions": "The subtype is the set of integer-coordinate points. Its natural cardinality is equated to the full-prefix terminal sum.",
+      "dependencies": "The frozen proposition defines its objects using Mathlib. The corresponding proof is Theorem 1.6 of the fixed Blueprint.",
+      "hypotheses": "The conclusion covers both parities of the coordinate count and every natural dilation about the origin in the original lattice.",
+      "nonvacuity": "Integer orbit vertices give examples at unit dilation. The finiteness assertion and recurrence then specify the whole set’s size.",
+      "quantifiers": "Finiteness and the cardinality equality are asserted for the same universal natural coordinate count and dilation factor.",
+      "scope_and_credit": "The exact count answers the lattice-point alternative in Question 6.1. An explicit Ehrhart polynomial is another answer route within the same question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e402592929ac75000854d2cb035718c5b1b343d304a92978d23e5515dcd0d4b",
+  "repository": "lean4human/L4H-20261210-232406-8FE1-OlairezDihedralPermutohedronLatticePointCount",
+  "reviewer_operation": "site-review-uGqmSugK4pxBtwcAaaZNrZKY5YBxcKec14s2OIhsJd4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 6.1 in the second arXiv version expressly offers the lattice-point count as an answer. Equation (2), Definition 3.1 and the discussion of the affine lattice fix the source action, hull and integer coordinates. The target keeps the regular polygon range and counts every natural dilation including the original hull at unit dilation. It asks for finiteness and exact cardinality. The recurrence carries the four prefix statistics, the inclusive bounds and the strict terminal condition with its weighted residue. The fixed Blueprint and theorem give the later affirmative solution to that lattice-point alternative.",
+  "source_digest": "a03b002656816b0fea2ac46f982863e5be44fd087b392673fb18a073a2056055",
+  "target_id": "proposition"
+}
