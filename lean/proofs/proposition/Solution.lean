@@ -70,10 +70,13 @@ private theorem olairezProductCount_eq_terminalSum (n k : ℕ) :
         nextRow i (rows i)
       rw [hnext, ih]
   have hinj : Function.Injective encode := by
-    intro x y h
-    cases x
-    cases y
-    simpa [encode, and_assoc] using h
+    let decode (q : State) : OlairezCount.State n :=
+      ⟨q.1, q.2.1, q.2.2.1, q.2.2.2⟩
+    have hdecode : Function.LeftInverse decode encode := by
+      intro q
+      cases q
+      rfl
+    exact hdecode.injective
   have hcount (l : List (OlairezCount.State n)) (q : OlairezCount.State n) :
       (l.map encode).countP (fun r => decide (r = encode q)) =
         l.countP (fun r => decide (r = q)) := by
